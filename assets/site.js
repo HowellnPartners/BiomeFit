@@ -15,6 +15,19 @@
   }
 
   /* ---------------------------------------------------------------
+     Free intro — the first class is only free when booked in the
+     Biomefit app, so phones go straight to their app store. Everyone
+     else keeps the href in the markup: the app block on /schedule.
+     --------------------------------------------------------------- */
+  var ua = navigator.userAgent;
+  var store = /Android/i.test(ua) ? 'https://play.google.com/store/apps/details?id=com.marianatek.biomefit'
+    : (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+      ? 'https://apps.apple.com/us/app/biomefit/id6497564345' : null;
+  if (store) {
+    document.querySelectorAll('[data-app]').forEach(function (a) { a.href = store; });
+  }
+
+  /* ---------------------------------------------------------------
      Menu — the browser Back button closes it instead of leaving the page.
 
      Opening pushes a history entry, so Back pops it and we just close.

@@ -247,6 +247,29 @@ four pages at Rob's request.
 
 ---
 
+## LeadFlow recommendations — Rob's decisions, 2026-11-21
+
+LeadFlow (an agency) reviewed the site for Rob. Where each item landed:
+
+- **Call button at the top — done.** Phones get a full-width row under the
+  logo: "Book your free intro" + "Call". Tablets get a phone icon in the bar.
+- **"Book your free intro" is the main button — done.** The first class is
+  free **only when booked in the Biomefit app** (Mariana Tek branded app:
+  iOS `id6497564345`, Android `com.marianatek.biomefit`). So `[data-app]`
+  links go straight to the app store on phones (`site.js`), and everyone
+  else lands on the app block at `/schedule#app`.
+- **Google Analytics 4 — waiting.** Chosen over Cloudflare because Rob wants
+  ad attribution. Rob is giving Brooke access to the Biomefit Google
+  account; the property gets created there. Needs the `G-` ID, then the tag
+  goes on all five pages.
+- **Class pages — waiting on Rob's copy** for Back and Booty, Upper Body and
+  Abs, Open Gym, Personal Training. Give each page its own title; identical
+  titles compete with each other in Google.
+- **Chat — waiting.** LeadFlow means an automated bot. Rob is finding out
+  what they'd use and what it costs.
+- **Meta Pixel — on hold.** Bookings happen inside Mariana Tek, so a pixel on
+  this site can't see signups. Waiting on Mariana Tek.
+
 ## Traps that will cost a fresh session time
 
 1. **Caching.** This caused repeated false alarms. A change would be live and

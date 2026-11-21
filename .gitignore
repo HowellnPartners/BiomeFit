@@ -9,3 +9,6 @@ assets/logos/EPS/
 
 # Reference material, not part of the site
 inspo/
+
+# Client business data (bookings etc.) — local only, never publish
+data/

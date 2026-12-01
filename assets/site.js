@@ -28,6 +28,20 @@
   }
 
   /* ---------------------------------------------------------------
+     Google Analytics — count taps on the three buttons Rob asked for.
+     The tag itself is in each page's <head>.
+     --------------------------------------------------------------- */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a');
+    if (!a || typeof window.gtag !== 'function') return;
+    var href = a.getAttribute('href') || '';
+    var name = a.hasAttribute('data-app') ? 'book_free_class'
+      : href.indexOf('tel:') === 0 ? 'call'
+      : href.indexOf('calendly.com') > -1 ? 'book_consult' : null;
+    if (name) window.gtag('event', name, { button_text: ((a.textContent || '').trim() || a.getAttribute('aria-label') || '').replace(/\s+/g, ' ') });
+  }, true);
+
+  /* ---------------------------------------------------------------
      Menu — the browser Back button closes it instead of leaving the page.
 
      Opening pushes a history entry, so Back pops it and we just close.

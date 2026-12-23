@@ -48,6 +48,7 @@
      Closing by any other route (button, link, Escape) rewinds that entry
      itself, so we never leave a dead state stacked up in history.
      --------------------------------------------------------------- */
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var burger = document.getElementById('burger');
   var pushedByMenu = false;
 
@@ -56,6 +57,8 @@
   function setMenu(open) {
     document.body.classList.toggle('open', open);
     document.body.classList.toggle('lock', open);
+    // the page behind the menu can't be reached by keyboard or screen reader
+    document.querySelectorAll('main, footer, .skip').forEach(function (el) { el.inert = open; });
     if (burger) {
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
       burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -85,7 +88,7 @@
   });
 
   addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && menuIsOpen()) closeMenu();
+    if (e.key === 'Escape' && menuIsOpen()) { closeMenu(); if (burger) burger.focus(); }
   });
 
   // Menu links.
@@ -103,7 +106,9 @@
         var target = document.querySelector(href);
         var go = function () {
           if (!target) return;
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+          if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+          target.focus({ preventScroll: true });   // keyboard carries on from here
           history.replaceState(null, '', href);   // keep the URL honest, no new entry
         };
         if (pushedByMenu) {
@@ -170,8 +175,23 @@
      Background video — autoplay gets blocked or silently paused
      (hidden tab, Safari power saver, iOS low power). Nudge it back.
      --------------------------------------------------------------- */
+  // The pause button on the homepage stops the video, the scrolling class
+  // names and the stat ticker together. It starts paused for anyone whose
+  // device asks for reduced motion.
+  var still = calm;
+  var motion = document.getElementById('motion');
+  function setStill(v) {
+    still = v;
+    document.body.classList.toggle('still', v);
+    if (motion) motion.setAttribute('aria-label', v ? 'Play animations' : 'Pause animations');
+    vids.forEach(function (x) { if (v) x.pause(); });
+    if (!v) kickAll();
+  }
+  if (motion) motion.addEventListener('click', function () { setStill(!still); });
+
   var vids = [].slice.call(document.querySelectorAll('video[autoplay]'));
   function kick(v) {
+    if (still) { v.pause(); return; }
     v.muted = true;                    // must be a property, not just the attribute
     v.playsInline = true;
     var p = v.play();
@@ -185,6 +205,7 @@
       if (!document.hidden) setTimeout(function () { kick(v); }, 80);
     });
   });
+  if (still) setStill(true);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) kickAll(); });
   addEventListener('pageshow', kickAll);
   addEventListener('focus', kickAll);
@@ -237,10 +258,9 @@
     };
     paint(0);
     var idx = 0;
-    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduced && SETS.length > 1) {
+    if (SETS.length > 1) {
       setInterval(function () {
-        if (document.hidden) return;
+        if (document.hidden || still) return;
         lead.classList.add('out'); set.classList.add('out');
         setTimeout(function () {
           idx = (idx + 1) % SETS.length;

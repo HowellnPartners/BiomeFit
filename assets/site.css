@@ -418,6 +418,8 @@ footer{border-top:1px solid var(--line);padding-block:clamp(56px,8vh,96px)}
 .f-col a:hover{color:var(--ink)}
 .f-base a{color:var(--ink-dim);transition:color .25s ease}
 .f-base a:hover{color:var(--gold)}
+.f-legal{display:flex;gap:4px 22px;flex-wrap:wrap}
+.f-legal a{padding-block:6px;margin-block:-6px}
 .f-base{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:54px;padding-top:24px;border-top:1px solid var(--line);color:var(--ink-faint);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
 
 /* reveal */

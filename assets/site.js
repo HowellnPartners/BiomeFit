@@ -151,7 +151,7 @@
     var landTo = function () {
       var t;
       try { t = document.querySelector(location.hash); } catch (e) { return; }
-      if (t) t.scrollIntoView({ behavior: 'auto', block: 'start' });
+      if (t) t.scrollIntoView({ behavior: 'instant', block: 'start' });
     };
     landTo();
     setTimeout(landTo, 120);

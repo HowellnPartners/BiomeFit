@@ -15,9 +15,9 @@
   }
 
   /* ---------------------------------------------------------------
-     Free intro — the first class is only free when booked in the
-     Biomefit app, so phones go straight to their app store. Everyone
-     else keeps the href in the markup: the app block on /schedule.
+     Trial Week — the $25 offer is booked in the Biomefit app, so
+     phones go straight to their app store. Everyone else keeps the
+     href in the markup: the app block on /schedule.
      --------------------------------------------------------------- */
   var ua = navigator.userAgent;
   var store = /Android/i.test(ua) ? 'https://play.google.com/store/apps/details?id=com.marianatek.biomefit'
